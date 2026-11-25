@@ -1,37 +1,39 @@
-# Слой модели: отправляем текст в локальную модель и получаем ответ.
+# Дополнительная обработка распознанного текста через Ollama + Qwen.
+# Распознавание речи выполняет Whisper, а не языковая модель.
 
 import os
-
 import httpx
 
-# Переключатель: 0 — заглушка, 1 — настоящая модель через Ollama.
 USE_OLLAMA = os.getenv("USE_OLLAMA", "0") == "1"
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-MODEL = os.getenv("OLLAMA_MODEL", "gemma3:4b")
+MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b-instruct")
 
 SYSTEM_PROMPT = (
-    "Ты кратко пересказываешь документы на русском языке. "
-    "Пиши 3–5 предложений, только по тексту документа, ничего не придумывай."
+    "Ты помощник для обработки расшифровок аудио и видео. "
+    "Составь краткое содержание на русском языке в 3–5 предложениях. "
+    "Не добавляй факты, которых нет в исходном тексте."
 )
 
 
 def summarize(text: str) -> str:
     if not USE_OLLAMA:
-        # ЗАГЛУШКА: модель ещё не подключена, но весь путь запроса уже работает.
-        return "Краткое содержание (заглушка): модель пока не подключена."
+        return "Ollama отключена. Полная расшифровка доступна выше."
 
-    # НАСТОЯЩИЙ ВЫЗОВ: один запрос к Ollama.
-    response = httpx.post(
-        f"{OLLAMA_URL}/api/chat",
-        json={
-            "model": MODEL,
-            "stream": False,
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {"role": "user", "content": text},
-            ],
-        },
-        timeout=120,
-    )
-    response.raise_for_status()
-    return response.json()["message"]["content"]
+    try:
+        response = httpx.post(
+            f"{OLLAMA_URL}/api/chat",
+            json={
+                "model": MODEL,
+                "stream": False,
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {"role": "user", "content": text}
+                ]
+            },
+            timeout=180
+        )
+        response.raise_for_status()
+        return response.json()["message"]["content"]
+    except Exception as error:
+        # Ошибка Ollama не должна мешать получению расшифровки.
+        return f"Не удалось получить краткое содержание через Ollama: {error}"

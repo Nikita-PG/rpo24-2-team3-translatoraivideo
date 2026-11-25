@@ -3,3 +3,5 @@ uvicorn
 jinja2
 python-multipart
 httpx
+faster-whisper
+av==18.1.0

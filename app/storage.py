@@ -1,18 +1,18 @@
-# Слой хранения: сохраняем результаты.
+# Временное хранение результатов в памяти. После перезапуска история очистится.
 
 from datetime import datetime
 
-# ЗАГЛУШКА: вместо базы данных обычный список в памяти.
-# После перезапуска всё пропадает. Потом здесь будет PostgreSQL.
 _documents: list[dict] = []
 
 
-def save(filename: str, summary: str) -> dict:
+def save(filename: str, transcript: str, language: str, summary: str) -> dict:
     doc = {
         "id": len(_documents) + 1,
         "filename": filename,
+        "transcript": transcript,
+        "language": language,
         "summary": summary,
-        "created_at": datetime.now().strftime("%d.%m.%Y %H:%M"),
+        "created_at": datetime.now().strftime("%d.%m.%Y %H:%M")
     }
     _documents.append(doc)
     return doc
