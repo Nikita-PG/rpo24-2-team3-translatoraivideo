@@ -9,7 +9,7 @@ from starlette.concurrency import run_in_threadpool
 from backend import extract, llm, storage
 
 app = FastAPI(title="Свод — распознавание аудио")
-templates = Jinja2Templates(directory="app/templates")
+templates = Jinja2Templates(directory="frontend/templates")
 
 ALLOWED_EXTENSIONS = {".mp3", ".mp4"}
 MAX_FILE_SIZE = 500 * 1024 * 1024  # 500 МБ
