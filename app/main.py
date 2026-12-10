@@ -6,7 +6,7 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
-from app import extract, llm, storage
+from backend import extract, llm, storage
 
 app = FastAPI(title="Свод — распознавание аудио")
 templates = Jinja2Templates(directory="app/templates")
