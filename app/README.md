@@ -18,10 +18,3 @@ uvicorn app.main:app --reload
 $env:USE_OLLAMA="1"
 uvicorn app.main:app --reload
 ```
-
-## Что дальше
-
-| Заглушка | Чем заменить |
-| --- | --- |
-| extract.py | PyMuPDF, python-docx, Tesseract |
-| storage.py | PostgreSQL |
