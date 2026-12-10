@@ -1,0 +1,949 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Свод — AI Video & Audio</title>
+
+  <style>
+    :root {
+      --bg: #f5f6fa;
+      --surface: #ffffff;
+      --text: #20243a;
+      --muted: #858ba1;
+      --primary: #6658e8;
+      --primary-light: #eeecff;
+      --border: #e9eaf1;
+      --success: #239b75;
+      --danger: #dc5555;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* SIDEBAR */
+
+    .sidebar {
+      width: 245px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 28px 18px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px;
+      margin-bottom: 48px;
+    }
+
+    .logo-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #7668f2, #5142cb);
+      color: white;
+      display: grid;
+      place-items: center;
+      font-size: 21px;
+      font-weight: 800;
+    }
+
+    .logo-name {
+      font-size: 21px;
+      font-weight: 750;
+      letter-spacing: -0.7px;
+    }
+
+    .logo-sub {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 3px;
+    }
+
+    .nav-label {
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 0 12px;
+      margin-bottom: 12px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      width: 100%;
+      padding: 13px 14px;
+      margin-bottom: 6px;
+      border: none;
+      border-radius: 11px;
+      background: transparent;
+      color: #777d91;
+      text-align: left;
+      font-size: 14px;
+      transition: .2s;
+    }
+
+    .nav-item:hover,
+    .nav-item.active {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .nav-icon {
+      font-size: 18px;
+    }
+
+    .sidebar-bottom {
+      margin-top: auto;
+      padding: 17px;
+      border-radius: 13px;
+      background: #f6f5ff;
+    }
+
+    .sidebar-bottom strong {
+      font-size: 13px;
+    }
+
+    .sidebar-bottom p {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-top: 7px;
+    }
+
+    /* MAIN */
+
+    .main {
+      flex: 1;
+      min-width: 0;
+      padding: 36px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 38px;
+    }
+
+    .page-label {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 8px;
+    }
+
+    .page-title {
+      font-size: 28px;
+      font-weight: 750;
+      letter-spacing: -1px;
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #e8f7f0;
+      color: #239b75;
+      border-radius: 30px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 650;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #239b75;
+      border-radius: 50%;
+    }
+
+    .welcome {
+      margin-bottom: 25px;
+    }
+
+    .welcome h2 {
+      font-size: 23px;
+      margin-bottom: 9px;
+    }
+
+    .welcome p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    /* UPLOAD */
+
+    .upload-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .section-heading {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+
+    .section-description {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .drop-zone {
+      border: 2px dashed #d9d5fa;
+      border-radius: 14px;
+      background: #faf9ff;
+      min-height: 205px;
+      padding: 30px 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      transition: .2s;
+      cursor: pointer;
+    }
+
+    .drop-zone:hover,
+    .drop-zone.dragover {
+      border-color: var(--primary);
+      background: #f2f0ff;
+    }
+
+    .upload-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 16px;
+      background: var(--primary-light);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+      margin-bottom: 15px;
+    }
+
+    .drop-zone strong {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .drop-zone p {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .browse {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .file-input {
+      display: none;
+    }
+
+    .file-name {
+      color: var(--success);
+      font-size: 13px;
+      margin-top: 13px;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+
+    .upload-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .file-limit {
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    .primary-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      padding: 13px 23px;
+      font-weight: 650;
+      font-size: 13px;
+      transition: .2s;
+    }
+
+    .primary-btn:hover {
+      background: #5143d0;
+      transform: translateY(-1px);
+    }
+
+    .primary-btn:disabled {
+      opacity: .6;
+      cursor: wait;
+      transform: none;
+    }
+
+    /* ERROR */
+
+    .error {
+      background: #fff0f0;
+      border: 1px solid #f2caca;
+      border-radius: 12px;
+      padding: 16px;
+      color: var(--danger);
+      margin-bottom: 22px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    /* RESULTS */
+
+    .result-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 25px;
+      margin-bottom: 25px;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .result-badge {
+      color: var(--success);
+      background: #e9f8f2;
+      padding: 7px 11px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 9px;
+      overflow-wrap: anywhere;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 7px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .tab {
+      padding: 12px 15px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+    }
+
+    .tab.active {
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .tab-content {
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .transcript {
+      background: #f8f8fc;
+      border: 1px solid var(--border);
+      padding: 20px;
+      border-radius: 12px;
+      line-height: 1.8;
+      font-size: 13px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      max-height: 450px;
+      overflow-y: auto;
+    }
+
+    .summary {
+      background: #faf9ff;
+      border: 1px solid #eeecff;
+      border-radius: 12px;
+      padding: 20px;
+      line-height: 1.8;
+      font-size: 13px;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    .secondary-btn {
+      background: white;
+      color: var(--primary);
+      border: 1px solid #dcd8fa;
+      border-radius: 9px;
+      padding: 10px 15px;
+      font-size: 12px;
+      font-weight: 650;
+      margin-top: 14px;
+    }
+
+    .secondary-btn:hover {
+      background: var(--primary-light);
+    }
+
+    /* HISTORY */
+
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 25px;
+    }
+
+    .history-list {
+      list-style: none;
+      margin-top: 18px;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--primary-light);
+      color: var(--primary);
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .history-name {
+      font-size: 13px;
+      font-weight: 650;
+      overflow-wrap: anywhere;
+    }
+
+    .history-date {
+      color: var(--muted);
+      font-size: 11px;
+      margin-top: 5px;
+    }
+
+    .empty-history {
+      color: var(--muted);
+      font-size: 13px;
+      padding: 18px 0;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 850px) {
+      .sidebar {
+        width: 205px;
+      }
+
+      .main {
+        padding: 28px 25px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .layout {
+        display: block;
+      }
+
+      .sidebar {
+        width: 100%;
+        padding: 13px 15px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .logo {
+        margin-bottom: 13px;
+      }
+
+      .sidebar .nav-label,
+      .sidebar-bottom {
+        display: none;
+      }
+
+      .sidebar nav {
+        display: flex;
+        gap: 5px;
+        overflow-x: auto;
+      }
+
+      .nav-item {
+        width: auto;
+        white-space: nowrap;
+        margin: 0;
+        padding: 10px;
+        font-size: 12px;
+      }
+
+      .main {
+        padding: 24px 15px;
+      }
+
+      .page-title {
+        font-size: 23px;
+      }
+
+      .status {
+        font-size: 10px;
+        padding: 8px 10px;
+      }
+
+      .upload-card,
+      .result-card,
+      .history-card {
+        padding: 18px;
+      }
+
+      .upload-footer {
+        align-items: stretch;
+      }
+
+      .upload-footer .primary-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<div class="layout">
+
+  <!-- SIDEBAR -->
+
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">С</div>
+      <div>
+        <div class="logo-name">Свод</div>
+        <div class="logo-sub">AI Audio & Video</div>
+      </div>
+    </div>
+
+    <div class="nav-label">РАБОЧЕЕ ПРОСТРАНСТВО</div>
+
+    <nav>
+      <button class="nav-item active" onclick="showSection('upload')">
+        <span class="nav-icon">⌂</span>
+        Главная
+      </button>
+
+      <button class="nav-item" onclick="showSection('results')">
+        <span class="nav-icon">▤</span>
+        Результаты
+      </button>
+
+      <button class="nav-item" onclick="showSection('history')">
+        <span class="nav-icon">◷</span>
+        История
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <strong>AI-помощник</strong>
+      <p>Превращайте аудио и видео в удобный текст с помощью искусственного интеллекта.</p>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <div class="page-label">Рабочее пространство / Главная</div>
+        <h1 class="page-title">Панель управления</h1>
+      </div>
+
+      <div class="status">
+        <span class="status-dot"></span>
+        Сервис доступен
+      </div>
+    </header>
+
+    <!-- UPLOAD -->
+
+    <section id="upload-section">
+
+      <div class="welcome">
+        <h2>Преобразуйте медиа в текст</h2>
+        <p>
+          Загрузите аудио или видеофайл, и искусственный интеллект
+          автоматически распознает речь и подготовит краткое содержание.
+        </p>
+      </div>
+
+      <div class="upload-card">
+        <h2 class="section-heading">Загрузить файл</h2>
+
+        <p class="section-description">
+          Поддерживаются MP3 и MP4. Максимальный размер — 500 МБ.
+        </p>
+
+        <form id="uploadForm"
+              action="/upload"
+              method="post"
+              enctype="multipart/form-data">
+
+          <label class="drop-zone" id="dropZone" for="fileInput">
+            <div class="upload-icon">↑</div>
+
+            <strong>Перетащите файл сюда</strong>
+
+            <p>
+              или <span class="browse">выберите файл</span> на компьютере
+            </p>
+
+            <p style="margin-top: 10px">
+              MP3, MP4 · Максимум 500 МБ
+            </p>
+          </label>
+
+          <input
+            class="file-input"
+            type="file"
+            name="file"
+            id="fileInput"
+            accept=".mp3,.mp4,audio/mpeg,video/mp4"
+            required
+          >
+
+          <div class="file-name" id="fileName"></div>
+
+          <div class="upload-footer">
+            <div class="file-limit">
+              Обработка может занять несколько минут.<br>
+              Первый запуск Whisper может загружать модель.
+            </div>
+
+            <button type="submit" class="primary-btn" id="submitBtn">
+              ✨ Начать распознавание
+            </button>
+          </div>
+        </form>
+      </div>
+
+      {% if error %}
+      <div class="error">
+        <strong>Ошибка обработки</strong><br>
+        {{ error }}
+      </div>
+      {% endif %}
+
+      {% if last %}
+      <div class="result-card" id="resultCard">
+
+        <div class="result-header">
+          <div>
+            <h2 class="section-heading">Результат обработки</h2>
+            <p class="meta">Файл: {{ last.filename }}</p>
+            <p class="meta">Определённый язык: {{ last.language }}</p>
+          </div>
+
+          <span class="result-badge">✓ Обработано</span>
+        </div>
+
+        <div class="tabs">
+          <button class="tab active"
+                  onclick="showTab('transcript', this)">
+            Расшифровка
+          </button>
+
+          <button class="tab"
+                  onclick="showTab('summary', this)">
+            Краткое содержание
+          </button>
+        </div>
+
+        <div class="tab-content active" id="transcript">
+          <div class="transcript" id="transcriptText">{{ last.transcript }}</div>
+
+          <button class="secondary-btn" onclick="copyTranscript()">
+            ▣ Скопировать текст
+          </button>
+        </div>
+
+        <div class="tab-content" id="summary">
+          <div class="summary">{{ last.summary }}</div>
+        </div>
+
+      </div>
+      {% endif %}
+
+    </section>
+
+    <!-- HISTORY -->
+
+    <section class="history-card" id="history-section">
+      <h2 class="section-heading">История обработанных файлов</h2>
+      <p class="section-description">
+        Последние файлы, которые вы загружали.
+      </p>
+
+      <ul class="history-list">
+        {% for doc in documents %}
+        <li class="history-item">
+          <div class="history-icon">▣</div>
+
+          <div>
+            <div class="history-name">{{ doc.filename }}</div>
+            <div class="history-date">
+              {{ doc.created_at }}
+            </div>
+          </div>
+        </li>
+        {% else %}
+        <li class="empty-history">
+          Здесь пока нет обработанных файлов.
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+
+    <footer style="
+      text-align:center;
+      padding:30px 0 5px;
+      color:#a0a4b3;
+      font-size:11px;
+    ">
+      Свод · AI Audio & Video Processing
+    </footer>
+
+  </main>
+</div>
+
+<script>
+  // FILE SELECTION
+
+  const fileInput = document.getElementById("fileInput");
+  const dropZone = document.getElementById("dropZone");
+  const fileName = document.getElementById("fileName");
+  const uploadForm = document.getElementById("uploadForm");
+  const submitBtn = document.getElementById("submitBtn");
+
+  function updateFileName(file) {
+    if (!file) return;
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if (!["mp3", "mp4"].includes(extension)) {
+      fileName.textContent = "Поддерживаются только MP3 и MP4";
+      fileName.style.color = "#dc5555";
+      fileInput.value = "";
+      return;
+    }
+
+    if (file.size > 500 * 1024 * 1024) {
+      fileName.textContent = "Файл превышает лимит 500 МБ";
+      fileName.style.color = "#dc5555";
+      fileInput.value = "";
+      return;
+    }
+
+    fileName.style.color = "#239b75";
+    fileName.textContent =
+      "✓ Выбран файл: " + file.name +
+      " (" + (file.size / 1024 / 1024).toFixed(2) + " МБ)";
+  }
+
+  fileInput.addEventListener("change", () => {
+    updateFileName(fileInput.files[0]);
+  });
+
+  ["dragenter", "dragover"].forEach(event => {
+    dropZone.addEventListener(event, e => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+  });
+
+  ["dragleave", "drop"].forEach(event => {
+    dropZone.addEventListener(event, e => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+    });
+  });
+
+  dropZone.addEventListener("drop", e => {
+    const file = e.dataTransfer.files[0];
+
+    if (!file) return;
+
+    const transfer = new DataTransfer();
+    transfer.items.add(file);
+    fileInput.files = transfer.files;
+
+    updateFileName(file);
+  });
+
+  // FORM SUBMISSION
+
+  uploadForm.addEventListener("submit", e => {
+    if (!fileInput.files.length) {
+      e.preventDefault();
+      alert("Сначала выберите файл.");
+      return;
+    }
+
+    const file = fileInput.files[0];
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if (!["mp3", "mp4"].includes(extension) ||
+        file.size > 500 * 1024 * 1024) {
+      e.preventDefault();
+      alert("Проверьте формат и размер файла.");
+      return;
+    }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "⏳ Обработка файла...";
+  });
+
+  // RESULT TABS
+
+  function showTab(tabName, button) {
+    document.querySelectorAll(".tab-content").forEach(el => {
+      el.classList.remove("active");
+    });
+
+    document.querySelectorAll(".tab").forEach(el => {
+      el.classList.remove("active");
+    });
+
+    document.getElementById(tabName).classList.add("active");
+    button.classList.add("active");
+  }
+
+  // COPY TRANSCRIPT
+
+  function copyTranscript() {
+    const text = document.getElementById("transcriptText").innerText;
+
+    navigator.clipboard.writeText(text)
+      .then(() => {
+        const button = document.querySelector(
+          "#transcript .secondary-btn"
+        );
+
+        button.textContent = "✓ Скопировано";
+
+        setTimeout(() => {
+          button.textContent = "▣ Скопировать текст";
+        }, 2000);
+      })
+      .catch(() => {
+        alert("Не удалось скопировать текст.");
+      });
+  }
+
+  // SIDEBAR NAVIGATION
+
+function showSection(section, button) {
+  if (section === "results") {
+    const result = document.getElementById("resultCard");
+
+    if (result) {
+      result.scrollIntoView({ behavior: "smooth" });
+    } else {
+      alert("Сначала обработайте файл.");
+    }
+  }
+
+  if (section === "history") {
+    document.getElementById("history-section")
+      .scrollIntoView({ behavior: "smooth" });
+  }
+
+  if (section === "upload") {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.querySelectorAll(".nav-item").forEach(el => {
+    el.classList.remove("active");
+  });
+
+  button.classList.add("active");
+}
+
+  // OPEN RESULT AFTER PROCESSING
+
+  {% if last %}
+  window.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("resultCard")
+      .scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  {% endif %}
+</script>
+
+</body>
+</html>
