@@ -4,7 +4,8 @@
 import os
 import httpx
 
-USE_OLLAMA = os.getenv("USE_OLLAMA", "0") == "1"
+# Ollama включена по умолчанию, так как через неё делается перевод. Отключить: USE_OLLAMA=0
+USE_OLLAMA = os.getenv("USE_OLLAMA", "1") == "1"
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
 MODEL = os.getenv("OLLAMA_MODEL", "qwen2.5:7b-instruct")
 
