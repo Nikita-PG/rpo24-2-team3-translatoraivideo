@@ -3,7 +3,7 @@
 import re
 import httpx
 
-from app import llm
+from backend import llm
 
 LANG_NAMES = {"ru": "Russian", "en": "English"}
 
