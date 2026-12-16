@@ -24,7 +24,7 @@
 |---|---|
 | Backend | Python+FastAPI|
 | Frontend |html+css+js |
-| Локальная модель | Qwen3 4B|
+| Локальная модель | qwen2.5:7b-instruct|
 | База данных |PostgreSQL |
 
 ## Статус
