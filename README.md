@@ -22,7 +22,7 @@
 
 | Часть | Что используем |
 |---|---|
-| Backend | Python+FastAPI|
+| Backend | Python+FastAPI+Whisper|
 | Frontend |html+css+js |
 | Локальная модель | qwen2.5:7b-instruct|
 | База данных |PostgreSQL |
