@@ -8,7 +8,7 @@ import uuid
 
 import edge_tts
 
-from app.translate import split_text
+from backend.translate import split_text
 
 AUDIO_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "audio_cache")
 VOICES = {

@@ -10,10 +10,10 @@ from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 
-from app import extract, llm, storage, translate, tts
+from backend import extract, llm, storage, translate, tts
 
 app = FastAPI(title="DuT — распознавание аудио и видео")
-templates = Jinja2Templates(directory="app/templates")
+templates = Jinja2Templates(directory="frontend/templates")
 
 ALLOWED_EXTENSIONS = {".mp3", ".mp4"}
 MAX_FILE_SIZE = 500 * 1024 * 1024
